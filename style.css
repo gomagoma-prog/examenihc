@@ -1,0 +1,722 @@
+/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN ACCESIBLE (AZUL, VERDE, BLANCO + LETRA GRANDE)
+   ========================================================================== */
+:root {
+  --azul-principal: #1E3A8A;
+  --azul-medio: #2563EB;
+  --azul-suave: #EFF6FF;
+  --verde-principal: #059669;
+  --verde-brillante: #10B981;
+  --verde-suave: #ECFDF5;
+  --blanco: #FFFFFF;
+  --fondo-app: #F8FAFC;
+  --fondo-escritorio: #CBD5E1;
+  --texto-oscuro: #0F172A;
+  --texto-secundario: #334155;
+  --borde-suave: #CBD5E1;
+  --alerta-amarillo: #FEF3C7;
+  --alerta-borde: #D97706;
+  --fuente-base: 'Atkinson Hyperlegible', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fondo de escritorio y centrado del marco móvil */
+body {
+  font-family: var(--fuente-base);
+  font-size: 19px; /* Tamaño superior al promedio para adultos mayores */
+  line-height: 1.45;
+  color: var(--texto-oscuro);
+  background-color: var(--fondo-escritorio);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* ==========================================================================
+   CONTENEDOR SIMULADOR DE APLICATIVO MÓVIL
+   ========================================================================== */
+.mobile-viewport {
+  width: 100%;
+  max-width: 430px;
+  height: 850px;
+  max-height: 94vh;
+  background-color: var(--fondo-app);
+  border: 10px solid #1E293B;
+  border-radius: 38px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Selector superior rápido de perfiles/vistas */
+.profile-switcher {
+  background-color: #0F172A;
+  color: var(--blanco);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+}
+
+.profile-switcher label {
+  font-weight: 700;
+  color: #93C5FD;
+}
+
+.profile-switcher select {
+  font-family: var(--fuente-base);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--verde-brillante);
+  background-color: var(--blanco);
+  color: var(--azul-principal);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   CABECERA Y LOGO SVG (ESQUINA SUPERIOR IZQUIERDA)
+   ========================================================================== */
+.app-header {
+  background-color: var(--azul-principal);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 4px solid var(--verde-brillante);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--blanco);
+}
+
+.brand-name {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  color: var(--blanco);
+}
+
+.brand-name strong {
+  color: #6EE7B7;
+}
+
+/* Colores internos del Logo SVG */
+.smoke-puff { fill: #CBD5E1; opacity: 0.85; }
+.bus-body { fill: var(--blanco); }
+.bus-stripe { fill: var(--verde-brillante); }
+.bus-window { fill: var(--azul-principal); }
+.bus-wheel { fill: #0F172A; }
+.bus-hubcap { fill: var(--blanco); }
+
+/* ==========================================================================
+   CONTENIDO PRINCIPAL CON SCROLL INTERNO
+   ========================================================================== */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ==========================================================================
+   VENTANA 1: INICIO (TRABAJADOR / BÚSQUEDA / 3 BOTONES)
+   ========================================================================== */
+.habitual-trips-card {
+  background-color: var(--blanco);
+  border: 2px solid var(--azul-principal);
+  border-left: 8px solid var(--verde-principal);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card-header-row h2 {
+  font-size: 20px;
+  color: var(--azul-principal);
+}
+
+.badge-empresa {
+  background-color: var(--verde-suave);
+  color: var(--verde-principal);
+  border: 1px solid var(--verde-principal);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.trip-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.trip-route {
+  display: flex;
+  flex-direction: column;
+}
+
+.trip-route strong {
+  font-size: 19px;
+  color: var(--texto-oscuro);
+}
+
+.trip-route span {
+  font-size: 15px;
+  color: var(--texto-secundario);
+}
+
+.btn-track {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--fuente-base);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-track:hover {
+  background-color: #047857;
+}
+
+/* Ventana horizontal "¿Qué deseas buscar hoy?" */
+.search-banner {
+  background-color: var(--azul-principal);
+  color: var(--blanco);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(30, 58, 138, 0.18);
+}
+
+.search-prompt {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.search-box {
+  display: flex;
+  background-color: var(--blanco);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--verde-brillante);
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  padding: 12px 14px;
+  font-family: var(--fuente-base);
+  font-size: 18px;
+  color: var(--texto-oscuro);
+  outline: none;
+}
+
+.search-box button {
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3 Tarjetas clickeables */
+.quick-actions-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--blanco);
+  border: 2px solid var(--borde-suave);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--azul-principal);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.action-card:hover,
+.action-card:focus {
+  border-color: var(--verde-principal);
+  background-color: var(--azul-suave);
+  transform: translateY(-2px);
+}
+
+.action-icon-box {
+  background-color: var(--azul-suave);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.action-label {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Clases de colores para íconos SVG */
+.icon-blue { fill: var(--azul-principal); }
+.icon-green { fill: var(--verde-brillante); }
+.icon-white { fill: var(--blanco); }
+.icon-dark { fill: #1E293B; }
+
+/* ==========================================================================
+   VENTANA 2: SELECCIÓN DE ASIENTOS Y CROQUIS DEL BUS
+   ========================================================================== */
+.view-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-back {
+  background-color: var(--azul-suave);
+  color: var(--azul-principal);
+  border: 2px solid var(--azul-principal);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.screen-heading {
+  font-size: 22px;
+  color: var(--azul-principal);
+  font-weight: 700;
+}
+
+.seat-selection-layout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+/* Croquis del Bus */
+.bus-blueprint {
+  flex: 1.35;
+  background-color: var(--blanco);
+  border: 3px solid var(--azul-principal);
+  border-radius: 22px 22px 12px 12px;
+  padding: 10px 6px;
+}
+
+.bus-front-label {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blanco);
+  background-color: var(--azul-principal);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 10px;
+}
+
+.bus-cabin {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.window-strip {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--azul-medio);
+  background-color: var(--azul-suave);
+  border-radius: 6px;
+  padding: 6px 2px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr) 24px repeat(2, 1fr);
+  gap: 6px;
+  flex: 1;
+}
+
+.aisle {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seat {
+  font-family: var(--fuente-base);
+  font-size: 16px;
+  font-weight: 700;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid var(--azul-principal);
+  cursor: pointer;
+}
+
+.seat.disponible {
+  background-color: var(--blanco);
+  color: var(--azul-principal);
+}
+
+.seat.ocupado {
+  background-color: #E2E8F0;
+  border-color: #94A3B8;
+  color: #64748B;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.seat.reservado {
+  background-color: #FDE68A;
+  border-color: #D97706;
+  color: #92400E;
+  cursor: not-allowed;
+}
+
+.seat.seleccionado {
+  background-color: var(--verde-principal);
+  border-color: #064E3B;
+  color: var(--blanco);
+}
+
+/* Leyenda a la derecha */
+.seat-legend {
+  flex: 1;
+  background-color: var(--blanco);
+  border: 2px solid var(--borde-suave);
+  border-radius: 14px;
+  padding: 12px 10px;
+}
+
+.seat-legend h2 {
+  font-size: 18px;
+  color: var(--azul-principal);
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--azul-suave);
+  padding-bottom: 4px;
+}
+
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.legend-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  border: 2px solid var(--azul-principal);
+}
+
+.legend-box.ocupado { background-color: #E2E8F0; border-color: #94A3B8; }
+.legend-box.reservado { background-color: #FDE68A; border-color: #D97706; }
+.legend-box.disponible { background-color: var(--blanco); }
+.legend-box.seleccionado { background-color: var(--verde-principal); border-color: #064E3B; }
+
+/* Fila Ayuda + Robot "Escoge por mí" */
+.seat-assist-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-help-alert,
+.btn-robot-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  font-family: var(--fuente-base);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-help-alert {
+  background-color: var(--blanco);
+  border: 2px solid #DC2626;
+  color: #991B1B;
+}
+
+.exclamation-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #DC2626;
+  color: var(--blanco);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.btn-robot-pick {
+  background-color: var(--azul-suave);
+  border: 2px solid var(--azul-principal);
+  color: var(--azul-principal);
+}
+
+.btn-primary-full {
+  width: 100%;
+  margin-top: 14px;
+  padding: 15px;
+  background-color: var(--verde-principal);
+  color: var(--blanco);
+  border: none;
+  border-radius: 14px;
+  font-family: var(--fuente-base);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+}
+
+.btn-primary-full:hover {
+  background-color: #047857;
+}
+
+/* ==========================================================================
+   VENTANA 3: PORTAL ESTUDIANTE
+   ========================================================================== */
+.student-code-card {
+  background-color: var(--blanco);
+  border: 2px solid var(--azul-principal);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 8px;
+}
+
+.student-code-card label {
+  display: block;
+  font-weight: 700;
+  color: var(--azul-principal);
+  margin-bottom: 8px;
+}
+
+.code-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.code-input-group input {
+  flex: 1;
+  padding: 10px 12px;
+  font-family: var(--fuente-base);
+  font-size: 18px;
+  border: 2px solid var(--borde-suave);
+  border-radius: 10px;
+}
+
+.btn-verify {
+  background-color: var(--azul-principal);
+  color: var(--blanco);
+  border: none;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-family: var(--fuente-base);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Dos ventanas clickeables: Universitario / Escolar */
+.student-type-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.edu-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--blanco);
+  border: 2px solid var(--borde-suave);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-family: var(--fuente-base);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--azul-principal);
+  cursor: pointer;
+  text-align: left;
+}
+
+.edu-card.active-edu {
+  border-color: var(--verde-principal);
+  background-color: var(--verde-suave);
+  box-shadow: 0 0 0 2px var(--verde-brillante);
+}
+
+/* Fila Subir documento + Mirar descuento */
+.student-docs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.doc-action-card,
+.discount-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  border-radius: 14px;
+  font-family: var(--fuente-base);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.doc-action-card {
+  background-color: var(--azul-suave);
+  border: 2px dashed var(--azul-principal);
+  color: var(--azul-principal);
+}
+
+.discount-action-card {
+  background-color: var(--verde-principal);
+  border: 2px solid #064E3B;
+  color: var(--blanco);
+}
+
+.discount-badge {
+  background-color: var(--blanco);
+  color: var(--verde-principal);
+  font-size: 20px;
+  font-weight: 700;
+  padding: 2px 12px;
+  border-radius: 20px;
+}
+
+/* Pop-up / Banner de Advertencia */
+.warning-popup {
+  margin-top: 14px;
+  background-color: var(--alerta-amarillo);
+  border: 2px solid var(--alerta-borde);
+  border-left: 8px solid var(--alerta-borde);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #78350F;
+  font-size: 16px;
+}
+
+.warning-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN INFERIOR (6 ÍTEMS)
+   ========================================================================== */
+.bottom-nav {
+  background-color: var(--blanco);
+  border-top: 3px solid var(--azul-principal);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 8px 4px;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--texto-secundario);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 2px;
+  border-radius: 8px;
+}
+
+.nav-item:hover {
+  color: var(--azul-principal);
+  background-color: var(--azul-suave);
+}
+
+.nav-item.active {
+  color: var(--verde-principal);
+  background-color: var(--verde-suave);
+}
+
+.nav-item.active svg {
+  stroke: var(--verde-principal);
+  stroke-width: 2.5;
+}

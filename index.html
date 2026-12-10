@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaSur - Rastreo y Viajes Interprovinciales</title>
+  <!-- Fuente de alta legibilidad ideal para adultos mayores y lectura rápida -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Enlace a tu hoja de estilos externa -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Contenedor que simula la pantalla del celular en escritorio -->
+  <div class="mobile-viewport" id="app-shell">
+
+    <!-- Selector rápido de perfil / vistas -->
+    <aside class="profile-switcher" aria-label="Selector de perfil de usuario">
+      <label for="user-segment">Vista / Perfil:</label>
+      <select id="user-segment" onchange="cambiarSegmento(this.value)">
+        <option value="trabajador" selected>Trabajador habitual</option>
+        <option value="estudiante">Estudiante (Vista 3)</option>
+        <option value="mayor">Adulto mayor / Familia</option>
+        <option value="asientos">Selección Asientos (Vista 2)</option>
+      </select>
+    </aside>
+
+    <!-- Cabecera fija con Logo en esquina superior izquierda -->
+    <header class="app-header">
+      <a href="#inicio" class="brand-logo" onclick="mostrarVista('vista-inicio'); return false;" aria-label="Inicio RutaSur">
+        <svg class="logo-svg" viewBox="0 0 120 50" width="90" height="38" role="img" aria-hidden="true">
+          <circle cx="14" cy="34" r="5" class="smoke-puff" />
+          <circle cx="23" cy="31" r="6" class="smoke-puff" />
+          <circle cx="8" cy="27" r="4" class="smoke-puff" />
+          <rect x="32" y="10" width="76" height="26" rx="6" class="bus-body" />
+          <rect x="32" y="25" width="76" height="5" class="bus-stripe" />
+          <rect x="38" y="14" width="14" height="9" rx="2" class="bus-window" />
+          <rect x="56" y="14" width="14" height="9" rx="2" class="bus-window" />
+          <rect x="74" y="14" width="14" height="9" rx="2" class="bus-window" />
+          <path d="M92 14 H103 Q106 14 106 18 V23 H92 Z" class="bus-window" />
+          <circle cx="50" cy="37" r="6" class="bus-wheel" />
+          <circle cx="50" cy="37" r="2.5" class="bus-hubcap" />
+          <circle cx="92" cy="37" r="6" class="bus-wheel" />
+          <circle cx="92" cy="37" r="2.5" class="bus-hubcap" />
+        </svg>
+        <span class="brand-name">Ruta<strong>Sur</strong></span>
+      </a>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VENTANA 1: INICIO (TRABAJADOR / ADULTO MAYOR)                       -->
+    <!-- =================================================================== -->
+    <main class="app-content vista-pantalla" id="vista-inicio">
+
+      <!-- Ventana condicional: Solo visible para Trabajador Habitual -->
+      <section class="habitual-trips-card" id="seccion-trabajador" aria-labelledby="titulo-habituales">
+        <div class="card-header-row">
+          <h2 id="titulo-habituales">Viajes habituales</h2>
+          <span class="badge-empresa">Corporativo</span>
+        </div>
+        <div class="trip-item">
+          <div class="trip-route">
+            <strong>Lima &rarr; Arequipa</strong>
+            <span>Salida: Viernes 20:30 hrs • En ruta</span>
+          </div>
+          <button type="button" class="btn-track">Rastrear</button>
+        </div>
+      </section>
+
+      <!-- Ventana horizontal de búsqueda -->
+      <section class="search-banner" aria-labelledby="label-busqueda">
+        <label id="label-busqueda" for="input-destino" class="search-prompt">
+          ¿Qué deseas buscar hoy?
+        </label>
+        <form class="search-box" role="search" onsubmit="event.preventDefault();">
+          <input 
+            type="search" 
+            id="input-destino" 
+            placeholder="Ej. N° de placa, ciudad o ruta..." 
+            aria-label="Buscar destino, ruta o unidad"
+          >
+          <button type="submit" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- 3 Opciones principales clickeables -->
+      <section class="quick-actions-grid" aria-label="Accesos directos principales">
+        
+        <!-- Opción 1: Lleva a la Ventana 2 (Selección de Asiento) -->
+        <a href="#asientos" class="action-card" onclick="mostrarVista('vista-asientos'); return false;">
+          <div class="action-icon-box">
+            <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+              <rect x="8" y="14" width="48" height="32" rx="6" class="icon-blue"/>
+              <rect x="12" y="28" width="40" height="8" rx="3" class="icon-green"/>
+              <rect x="14" y="18" width="16" height="8" rx="2" class="icon-white"/>
+              <rect x="34" y="18" width="16" height="8" rx="2" class="icon-white"/>
+              <circle cx="20" cy="48" r="5" class="icon-dark"/>
+              <circle cx="44" cy="48" r="5" class="icon-dark"/>
+            </svg>
+          </div>
+          <span class="action-label">Buscar bus cama disponible</span>
+        </a>
+
+        <!-- Opción 2: Viajo con empresa -->
+        <a href="#viajo-empresa" class="action-card">
+          <div class="action-icon-box">
+            <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+              <rect x="6" y="18" width="44" height="28" rx="5" class="icon-blue"/>
+              <rect x="10" y="22" width="12" height="10" rx="2" class="icon-white"/>
+              <rect x="26" y="22" width="18" height="10" rx="2" class="icon-white"/>
+              <rect x="36" y="32" width="22" height="16" rx="3" class="icon-green"/>
+              <path d="M43 32 V28 H51 V32" fill="none" stroke="#1E3A8A" stroke-width="2.5"/>
+              <circle cx="18" cy="48" r="5" class="icon-dark"/>
+            </svg>
+          </div>
+          <span class="action-label">Viajo con empresa</span>
+        </a>
+
+        <!-- Opción 3: Locaciones -->
+        <a href="#locaciones" class="action-card">
+          <div class="action-icon-box">
+            <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+              <rect x="30" y="10" width="4" height="46" rx="2" class="icon-dark"/>
+              <path d="M14 16 H46 L54 22 L46 28 H14 Z" class="icon-blue"/>
+              <path d="M50 33 H18 L10 39 L18 45 H50 Z" class="icon-green"/>
+            </svg>
+          </div>
+          <span class="action-label">Locaciones</span>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VENTANA 2: SELECCIÓN DE ASIENTOS                                    -->
+    <!-- =================================================================== -->
+    <main class="app-content vista-pantalla" id="vista-asientos" style="display: none;">
+      
+      <div class="view-title-bar">
+        <button type="button" class="btn-back" onclick="mostrarVista('vista-inicio')" aria-label="Volver">&larr;</button>
+        <h1 class="screen-heading">¡Selecciona tu asiento!</h1>
+      </div>
+
+      <!-- Contenedor dividido: Croquis del bus (izquierda) + Leyenda (derecha) -->
+      <div class="seat-selection-layout">
+        
+        <!-- Croquis del bus -->
+        <div class="bus-blueprint" aria-label="Croquis de asientos del bus">
+          <div class="bus-front-label">Frente / Conductor</div>
+          
+          <div class="bus-cabin">
+            <!-- Indicador de Ventana Izquierda -->
+            <div class="window-strip" title="Ventana izquierda">Ventana</div>
+
+            <!-- Grilla de Asientos + Pasillo -->
+            <div class="seats-grid">
+              <!-- Fila 1 -->
+              <button type="button" class="seat ocupado" disabled aria-label="Asiento 1 ocupado">01</button>
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">02</button>
+              <div class="aisle">Pasillo</div>
+              <button type="button" class="seat reservado" disabled aria-label="Asiento 3 reservado">03</button>
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">04</button>
+
+              <!-- Fila 2 -->
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">05</button>
+              <button type="button" class="seat seleccionado" onclick="seleccionarAsiento(this)">06</button>
+              <div class="aisle"></div>
+              <button type="button" class="seat ocupado" disabled aria-label="Asiento 7 ocupado">07</button>
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">08</button>
+
+              <!-- Fila 3 -->
+              <button type="button" class="seat reservado" disabled aria-label="Asiento 9 reservado">09</button>
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">10</button>
+              <div class="aisle"></div>
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">11</button>
+              <button type="button" class="seat ocupado" disabled aria-label="Asiento 12 ocupado">12</button>
+
+              <!-- Fila 4 -->
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">13</button>
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">14</button>
+              <div class="aisle"></div>
+              <button type="button" class="seat disponible" onclick="seleccionarAsiento(this)">15</button>
+              <button type="button" class="seat reservado" disabled aria-label="Asiento 16 reservado">16</button>
+            </div>
+
+            <!-- Indicador de Ventana Derecha -->
+            <div class="window-strip" title="Ventana derecha">Ventana</div>
+          </div>
+        </div>
+
+        <!-- Leyenda a la derecha -->
+        <aside class="seat-legend" aria-label="Leyenda de estados de asiento">
+          <h2>Leyenda</h2>
+          <ul class="legend-list">
+            <li><span class="legend-box ocupado"></span> Ocupado</li>
+            <li><span class="legend-box reservado"></span> Reservado</li>
+            <li><span class="legend-box disponible"></span> Disponible</li>
+            <li><span class="legend-box seleccionado"></span> Seleccionado por ti</li>
+          </ul>
+        </aside>
+
+      </div>
+
+      <!-- Fila de Ayuda + Robot "Escoge por mí" -->
+      <section class="seat-assist-row">
+        <button type="button" class="btn-help-alert" onclick="alert('Un asesor de RutaSur te asistirá en breve con tu reserva.')">
+          <span class="exclamation-badge">!</span>
+          <span>Necesito ayuda</span>
+        </button>
+
+        <button type="button" class="btn-robot-pick" onclick="escogerPorMi()">
+          <!-- SVG Robot -->
+          <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+            <line x1="24" y1="4" x2="24" y2="12" stroke="#1E3A8A" stroke-width="3"/>
+            <circle cx="24" cy="4" r="3" fill="#10B981"/>
+            <rect x="10" y="12" width="28" height="24" rx="6" fill="#1E3A8A"/>
+            <circle cx="18" cy="22" r="3.5" fill="#FFFFFF"/>
+            <circle cx="30" cy="22" r="3.5" fill="#FFFFFF"/>
+            <rect x="17" y="29" width="14" height="3" rx="1.5" fill="#10B981"/>
+          </svg>
+          <span>Escoge por mí</span>
+        </button>
+      </section>
+
+      <!-- Botón Confirmar abajo -->
+      <button type="button" class="btn-primary-full" onclick="confirmarAsiento()">
+        Confirmar asiento
+      </button>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VENTANA 3: PORTAL ESTUDIANTE                                        -->
+    <!-- =================================================================== -->
+    <main class="app-content vista-pantalla" id="vista-estudiante" style="display: none;">
+      
+      <h1 class="screen-heading">Beneficio Estudiante</h1>
+
+      <!-- Campo de Código de Estudiante (Similar a cabecera de trabajador) -->
+      <section class="student-code-card">
+        <label for="codigo-estudiante">Ingresa tu código de estudiante:</label>
+        <div class="code-input-group">
+          <input type="text" id="codigo-estudiante" placeholder="Ej. U202614890">
+          <button type="button" class="btn-verify">Validar</button>
+        </div>
+      </section>
+
+      <!-- Dos ventanas clickeables: Universitario y Escolar -->
+      <section class="student-type-grid" aria-label="Tipo de institución educativa">
+        
+        <!-- Opción Universitario -->
+        <button type="button" class="edu-card active-edu" onclick="seleccionarTipoEstudiante(this)">
+          <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+            <!-- Edificio Universidad con columnas y birrete -->
+            <polygon points="32,8 6,22 58,22" class="icon-blue"/>
+            <rect x="10" y="22" width="44" height="6" class="icon-green"/>
+            <rect x="14" y="28" width="6" height="20" class="icon-blue"/>
+            <rect x="29" y="28" width="6" height="20" class="icon-blue"/>
+            <rect x="44" y="28" width="6" height="20" class="icon-blue"/>
+            <rect x="8" y="48" width="48" height="6" class="icon-dark"/>
+          </svg>
+          <span>Universitario</span>
+        </button>
+
+        <!-- Opción Escolar -->
+        <button type="button" class="edu-card" onclick="seleccionarTipoEstudiante(this)">
+          <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+            <!-- Edificio Colegio con reloj y bandera -->
+            <line x1="32" y1="6" x2="32" y2="16" stroke="#1E3A8A" stroke-width="2.5"/>
+            <polygon points="32,6 44,10 32,14" class="icon-green"/>
+            <polygon points="32,16 10,30 54,30" class="icon-blue"/>
+            <rect x="14" y="30" width="36" height="24" class="icon-blue"/>
+            <circle cx="32" cy="24" r="4" class="icon-white"/>
+            <rect x="27" y="40" width="10" height="14" class="icon-white"/>
+          </svg>
+          <span>Escolar</span>
+        </button>
+
+      </section>
+
+      <!-- Fila de Documentos y Descuentos -->
+      <section class="student-docs-row">
+        
+        <!-- Izquierda: Subir un documento -->
+        <label class="doc-action-card" for="archivo-carnet">
+          <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+            <path d="M12 6 H28 L38 16 V42 H12 Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3"/>
+            <polyline points="28,6 28,16 38,16" fill="none" stroke="#1E3A8A" stroke-width="3"/>
+            <path d="M25 34 V22 M20 27 L25 22 L30 27" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>Subir un documento</span>
+          <input type="file" id="archivo-carnet" hidden onchange="alert('Documento adjuntado correctamente.')">
+        </label>
+
+        <!-- Derecha: Mirar descuento -->
+        <button type="button" class="discount-action-card" onclick="alert('Tarifa Estudiante RutaSur: 25% de descuento en rutas interprovinciales de lunes a sábado.')">
+          <span class="discount-badge">-25%</span>
+          <span>Mirar descuento</span>
+        </button>
+
+      </section>
+
+      <!-- Pop-up / Banner de Advertencia -->
+      <div class="warning-popup" role="alert">
+        <span class="warning-icon" aria-hidden="true">&#9888;</span>
+        <p>
+          <strong>¡Importante!</strong> Mirar bien si todos los documentos están en regla antes de enviar cualquier solicitud.
+        </p>
+      </div>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR (COMÚN EN LAS 3 VENTANAS)              -->
+    <!-- =================================================================== -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a href="#inicio" class="nav-item active" onclick="mostrarVista('vista-inicio'); return false;" aria-current="page">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+        <span>Inicio</span>
+      </a>
+
+      <a href="#busqueda" class="nav-item" onclick="mostrarVista('vista-inicio'); return false;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Búsqueda</span>
+      </a>
+
+      <a href="#informacion" class="nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>Información</span>
+      </a>
+
+      <a href="#buses" class="nav-item" onclick="mostrarVista('vista-asientos'); return false;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+          <line x1="3" y1="11" x2="21" y2="11"></line>
+          <circle cx="7" cy="19" r="1.5"></circle>
+          <circle cx="17" cy="19" r="1.5"></circle>
+        </svg>
+        <span>Buses</span>
+      </a>
+
+      <a href="#trayectos" class="nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+        </svg>
+        <span>Trayectos</span>
+      </a>
+
+      <a href="#ayuda" class="nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>Ayuda</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Scripts de interactividad para las 3 ventanas -->
+  <script>
+    function mostrarVista(idVista) {
+      document.querySelectorAll('.vista-pantalla').forEach(vista => {
+        vista.style.display = 'none';
+      });
+      document.getElementById(idVista).style.display = 'block';
+    }
+
+    function cambiarSegmento(perfil) {
+      const seccionTrabajador = document.getElementById('seccion-trabajador');
+      if (perfil === 'trabajador') {
+        mostrarVista('vista-inicio');
+        seccionTrabajador.style.display = 'block';
+      } else if (perfil === 'mayor') {
+        mostrarVista('vista-inicio');
+        seccionTrabajador.style.display = 'none';
+      } else if (perfil === 'estudiante') {
+        mostrarVista('vista-estudiante');
+      } else if (perfil === 'asientos') {
+        mostrarVista('vista-asientos');
+      }
+    }
+
+    // Lógica interactiva para seleccionar asientos en el croquis
+    function seleccionarAsiento(boton) {
+      if (boton.classList.contains('disponible')) {
+        boton.classList.remove('disponible');
+        boton.classList.add('seleccionado');
+      } else if (boton.classList.contains('seleccionado')) {
+        boton.classList.remove('seleccionado');
+        boton.classList.add('disponible');
+      }
+    }
+
+    // Función del botón robot "Escoge por mí"
+    function escogerPorMi() {
+      const disponibles = document.querySelectorAll('.seat.disponible');
+      if (disponibles.length > 0) {
+        // Limpia selecciones previas
+        document.querySelectorAll('.seat.seleccionado').forEach(s => {
+          s.classList.remove('seleccionado');
+          s.classList.add('disponible');
+        });
+        const elegido = disponibles[Math.floor(Math.random() * disponibles.length)];
+        elegido.classList.remove('disponible');
+        elegido.classList.add('seleccionado');
+        alert('¡Listo! Nuestro asistente eligió el asiento ' + elegido.textContent + ' para ti.');
+      } else {
+        alert('No quedan asientos disponibles en este bus.');
+      }
+    }
+
+    function confirmarAsiento() {
+      const seleccionados = Array.from(document.querySelectorAll('.seat.seleccionado')).map(s => s.textContent);
+      if (seleccionados.length === 0) {
+        alert('Por favor selecciona al menos un asiento antes de confirmar.');
+      } else {
+        alert('¡Reserva confirmada para el asiento(s): ' + seleccionados.join(', ') + '!');
+        mostrarVista('vista-inicio');
+      }
+    }
+
+    function seleccionarTipoEstudiante(tarjeta) {
+      document.querySelectorAll('.edu-card').forEach(c => c.classList.remove('active-edu'));
+      tarjeta.classList.add('active-edu');
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
